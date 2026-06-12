@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Макс ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    background:radial-gradient(circle at center,#2b0033,#0a0012,#000);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* Звёздочки */
+body::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+    radial-gradient(white 1px, transparent 1px);
+    background-size:50px 50px;
+    opacity:.15;
+}
+
+.photo{
+    position:relative;
+    z-index:10;
+    animation:zoom 6s ease-in-out infinite alternate;
+}
+
+.photo img{
+    width:min(80vw,800px);
+    max-height:85vh;
+    border-radius:25px;
+    object-fit:contain;
+
+    box-shadow:
+    0 0 30px #ff4da6,
+    0 0 60px #ff4da6,
+    0 0 100px rgba(255,77,166,.6);
+}
+
+@keyframes zoom{
+    from{
+        transform:scale(1);
+    }
+    to{
+        transform:scale(1.05);
+    }
+}
+
+.heart{
+    position:absolute;
+    color:#ff4da6;
+    pointer-events:none;
+    animation:float linear forwards;
+    text-shadow:
+    0 0 10px #ff4da6,
+    0 0 20px #ff4da6,
+    0 0 40px #ff4da6;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    to{
+        transform:
+        translateY(-20vh)
+        translateX(100px)
+        rotate(360deg);
+
+        opacity:0;
+    }
+}
+
+.title{
+    position:absolute;
+    top:30px;
+    font-size:3rem;
+    color:white;
+    text-shadow:
+    0 0 10px #ff4da6,
+    0 0 20px #ff4da6,
+    0 0 40px #ff4da6;
+    z-index:20;
+    font-family:Arial,sans-serif;
+}
+</style>
+</head>
+<body>
+
+<div class="title">❤️ Макс ❤️</div>
+
+<div class="photo">
+    <img src="maks.jpg" alt="Макс">
+</div>
+
+<script>
+
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*window.innerWidth+"px";
+
+    const size=20+Math.random()*60;
+    heart.style.fontSize=size+"px";
+
+    const duration=5+Math.random()*6;
+    heart.style.animationDuration=duration+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },duration*1000);
+}
+
+setInterval(createHeart,120);
+
+</script>
+
+</body>
+</html>
